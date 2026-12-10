@@ -1,1 +1,68 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Shubham Jhariya — exploring business analytics, banking and finance.">
+<meta name="theme-color" content="#03060d">
+<title>Shubham Jhariya — Personal Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#03060d;--panel:#090f1c;--line:rgba(93,166,255,.2);--text:#f4f8ff;--muted:#9baac2;--blue:#48a6ff;--cyan:#6df3ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 12% 8%,rgba(0,112,255,.22),transparent 35%),radial-gradient(ellipse at 88% 42%,rgba(0,218,255,.10),transparent 32%),radial-gradient(ellipse at 50% 100%,rgba(40,70,190,.12),transparent 38%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(115,170,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(115,170,255,.12) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+a{color:inherit;text-decoration:none}.wrap{width:min(1100px,90%);margin:auto}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:2;backdrop-filter:blur(14px)}
+.brand{font:700 21px 'Space Grotesk';letter-spacing:.04em}.brand b{color:var(--cyan);text-shadow:0 0 18px var(--cyan)}
+.navlinks{display:flex;gap:26px;color:var(--muted);font-size:13px}.navlinks a{transition:.25s}.navlinks a:hover{color:var(--cyan);text-shadow:0 0 15px #49caff}
+.hero{min-height:650px;padding:90px 0 76px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:65px;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:#a8dfff;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.kicker:before{content:"";width:24px;height:1px;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}h1{font-size:clamp(55px,8.5vw,100px);line-height:.98;letter-spacing:-.065em;margin:22px 0}
+h1 span{background:linear-gradient(100deg,#fff 8%,#69c5ff 48%,#6df3ff 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(60,170,255,.25))}
+.lead{font-size:18px;color:var(--muted);max-width:610px;line-height:1.8}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 19px;border-radius:10px;background:linear-gradient(110deg,#67d6ff,#5b8dff);color:#06101f;font-weight:700;font-size:13px;box-shadow:0 0 22px rgba(69,151,255,.28),inset 0 1px 0 #ffffff80;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 34px rgba(69,180,255,.5)}
+.btn.ghost{background:rgba(255,255,255,.025);border:1px solid var(--line);box-shadow:inset 0 0 18px rgba(45,140,255,.05);color:var(--text)}
+.portrait-wrap{position:relative;justify-self:center;width:min(300px,80%);aspect-ratio:.82;isolation:isolate}
+.portrait-wrap:before{content:"";position:absolute;inset:-15px;border:1px solid rgba(103,240,255,.45);border-radius:28px;transform:rotate(5deg);box-shadow:0 0 32px rgba(66,158,255,.18),inset 0 0 25px rgba(66,158,255,.08);animation:glow 4s ease-in-out infinite alternate}
+.portrait-wrap:after{content:"";position:absolute;inset:-28px;border:1px solid rgba(80,140,255,.2);border-radius:34px;transform:rotate(-5deg)}
+.portrait{width:100%;height:100%;object-fit:cover;object-position:center 40%;border-radius:22px;border:1px solid rgba(255,255,255,.2);position:relative;z-index:1;filter:saturate(.92);box-shadow:0 24px 80px #000b,0 0 35px rgba(47,150,255,.18)}
+.photo-label{position:absolute;z-index:2;bottom:16px;left:-25px;background:rgba(6,12,26,.9);backdrop-filter:blur(12px);border:1px solid var(--line);padding:10px 14px;border-radius:10px;font-size:11px;color:#c7d8f4;letter-spacing:.12em}
+.photo-label i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#62f3c2;box-shadow:0 0 12px #62f3c2;margin-right:8px}
+.section{padding:68px 0;position:relative}.section-head{display:flex;align-items:center;gap:14px;margin-bottom:25px}
+.section-no{font:600 12px 'Space Grotesk';color:var(--cyan);letter-spacing:.12em;text-shadow:0 0 12px #2cbfff}
+.section-title{font-size:30px;letter-spacing:-.035em;margin:0}.section-line{height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
+.story{max-width:820px;font-size:17px;color:#b8c4d9;line-height:1.9}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{padding:25px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(12,25,47,.9),rgba(5,11,22,.92));min-height:180px;transition:.28s;position:relative;overflow:hidden;box-shadow:inset 0 0 25px rgba(44,131,255,.035)}
+.card:before{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-70px;top:-70px;background:rgba(77,158,255,.17);filter:blur(18px)}
+.card:hover{transform:translateY(-6px);border-color:rgba(103,240,255,.5);box-shadow:0 12px 38px rgba(0,110,255,.12),inset 0 0 25px rgba(44,131,255,.07)}
+.card-icon{font-size:22px;margin-bottom:17px;display:block;color:var(--cyan);text-shadow:0 0 18px #38bfff}.card h3{font-size:18px;margin:0 0 8px}.card p{color:var(--muted);font-size:13px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.tag{padding:8px 13px;border:1px solid rgba(103,168,255,.25);border-radius:99px;color:#b9dcff;background:rgba(49,105,180,.09);font-size:12px;box-shadow:0 0 16px rgba(40,130,255,.04)}
+.contact{padding:32px;border:1px solid rgba(103,168,255,.3);border-radius:20px;background:radial-gradient(ellipse at 100% 0%,rgba(38,123,255,.2),transparent 48%),rgba(8,16,31,.9);display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 0 40px rgba(0,105,255,.07),inset 0 0 30px rgba(60,140,255,.04)}
+.contact h2{font-size:27px;margin:0 0 7px}.contact p{color:var(--muted);margin:0;font-size:14px}.contact .btn{white-space:nowrap}
+footer{padding:28px 0 36px;border-top:1px solid var(--line);color:#71809c;font-size:12px;display:flex;justify-content:space-between;gap:12px}.footer-mark{color:#a7b6d0}
+@keyframes glow{from{box-shadow:0 0 22px rgba(66,158,255,.12),inset 0 0 15px rgba(66,158,255,.04)}to{box-shadow:0 0 42px rgba(66,200,255,.28),inset 0 0 28px rgba(66,158,255,.12)}}
+@media(prefers-reduced-motion:no-preference){.hero-copy{animation:rise .8s ease both}.portrait-wrap{animation:rise 1s .12s ease both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}}
+@media(max-width:760px){.nav{height:auto;padding:18px 0;align-items:flex-start;gap:13px;flex-direction:column}.navlinks{gap:17px;flex-wrap:wrap}.hero{min-height:0;padding:68px 0 55px;grid-template-columns:1fr;gap:55px}.portrait-wrap{width:min(245px,68%);margin:0 auto 12px}.photo-label{left:-18px}.lead{font-size:16px}.section{padding:48px 0}.cards{grid-template-columns:1fr}.card{min-height:0}.contact{align-items:flex-start;flex-direction:column}.section-title{font-size:26px}footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap nav"><a class="brand" href="#top">SJ<b>.</b></a><nav class="navlinks"><a href="#about">About</a><a href="#focus">Interests</a><a href="#journey">Journey</a><a href="#contact">Connect</a></nav></header>
+<main class="wrap" id="top">
+<section class="hero"><div class="hero-copy"><div class="kicker">Personal portfolio&nbsp; / &nbsp;India</div><h1>Shubham<br><span>Jhariya.</span></h1><p class="lead">An aspiring professional exploring business analytics, banking and finance — curious about how data, business and financial systems shape better decisions.</p><div class="actions"><a class="btn" href="#about">Explore profile <span>↗</span></a><a class="btn ghost" href="https://github.com/shubhx2005" target="_blank" rel="noopener">GitHub profile ↗</a></div></div><div class="portrait-wrap"><img class="portrait" src="shubham.webp" alt="Portrait of Shubham Jhariya"><div class="photo-label"><i></i> ONLINE · LEARNING · BUILDING</div></div></section>
+<section class="section" id="about"><div class="section-head"><span class="section-no">01 /</span><h2 class="section-title">A little about me</h2><span class="section-line"></span></div><p class="story">I’m Shubham Jhariya. I’m interested in how businesses make decisions, how financial systems work and how data can turn information into insight. I’m building my understanding of business analytics and banking and finance, while developing a professional digital presence and exploring opportunities to grow. My approach is simple: stay curious, keep learning and turn knowledge into practical work.</p></section>
+<section class="section" id="focus"><div class="section-head"><span class="section-no">02 /</span><h2 class="section-title">Areas of interest</h2><span class="section-line"></span></div><div class="cards"><article class="card"><span class="card-icon">⌘</span><h3>Business Analytics</h3><p>Understanding business performance, data, patterns and decision-making.</p></article><article class="card"><span class="card-icon">◈</span><h3>Banking &amp; Finance</h3><p>Exploring financial services, banking concepts and the wider finance sector.</p></article><article class="card"><span class="card-icon">↗</span><h3>Professional Growth</h3><p>Building skills, learning through projects and creating a strong career foundation.</p></article></div></section>
+<section class="section" id="journey"><div class="section-head"><span class="section-no">03 /</span><h2 class="section-title">The journey</h2><span class="section-line"></span></div><p class="story">Every career begins with curiosity. Mine is directed toward business, data and finance. I want to understand real-world problems, learn the tools used by professionals and gradually build a portfolio that demonstrates what I can do. This page is the starting point of that journey — a place to share verified skills, projects and milestones as they develop.</p><div class="tags"><span class="tag">Learning mindset</span><span class="tag">Business Analytics</span><span class="tag">Banking &amp; Finance</span><span class="tag">Career Development</span></div></section>
+<section class="section" id="contact"><div class="contact"><div><h2>Let’s connect.</h2><p>For professional connections and project updates, find me on GitHub.</p></div><a class="btn" href="https://github.com/shubhx2005" target="_blank" rel="noopener">Visit GitHub ↗</a></div></section>
+</main><footer class="wrap"><span>© <span id="year"></span> Shubham Jhariya</span><span class="footer-mark">Designed with clarity &amp; curiosity.</span></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body></html>
