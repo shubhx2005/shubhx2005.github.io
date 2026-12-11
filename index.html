@@ -581,7 +581,7 @@ drawVisitorGraph(dailyReport.rows || []);
   const active = live.rows?.[0]?.metricValues?.[0]?.value || "0";
   document.getElementById("adminActive").textContent = active;
 
-  output.textContent = "Last 28 days ke website statistics successfully loaded.";
+  document.getElementById("adminGraphStatus").textContent = "Last 28 days ke website statistics successfully loaded.";
  } catch (error) {
   output.textContent = "Analytics error: " + error.message;
  }
