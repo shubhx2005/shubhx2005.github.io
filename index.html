@@ -432,6 +432,331 @@ closeResume();
   </div>
  </div>
 </div>
-  
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+const ADMIN_CLIENT_ID = "271829239774-c44g8nn69rqe62d41sk92i5nmk5maren.apps.googleusercontent.com";
+const ADMIN_EMAIL = "sj4330957@gmail.com";
+const GA_PROPERTY = "569255239";
+
+const ADMIN_SCOPES = [
+ "openid",
+ "email",
+ "profile",
+ "https://www.googleapis.com/auth/analytics.readonly",
+ "https://www.googleapis.com/auth/gmail.modify",
+ "https://www.googleapis.com/auth/gmail.send"
+].join(" ");
+
+let adminToken = null;
+let currentMail = null;
+
+const panel = document.getElementById("adminPanel");
+
+const adminButton = document.createElement("button");
+adminButton.textContent = "⚡ Admin";
+adminButton.style.cssText =
+ "position:fixed;bottom:15px;right:15px;z-index:9999;background:#00cfff;color:#001018;border:0;border-radius:25px;padding:12px 18px;font-weight:bold;box-shadow:0 0 15px #00cfff;cursor:pointer";
+adminButton.onclick = () => panel.style.display = "block";
+document.body.appendChild(adminButton);
+
+function adminLogin() {
+ if (!window.google || !google.accounts) {
+  alert("Google login load nahi hua. Page refresh karke try karo.");
+  return;
+ }
+
+ const client = google.accounts.oauth2.initTokenClient({
+  client_id: ADMIN_CLIENT_ID,
+  scope: ADMIN_SCOPES,
+  callback: async (response) => {
+   if (response.error) {
+    alert("Google login error: " + response.error);
+    return;
+   }
+
+   adminToken = response.access_token;
+
+   try {
+    const user = await apiGet("https://www.googleapis.com/oauth2/v3/userinfo");
+
+    if ((user.email || "").toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+     adminToken = null;
+     alert("Is dashboard ke liye authorized Google account se login karo.");
+     return;
+    }
+
+    document.getElementById("adminLogin").style.display = "none";
+    document.getElementById("adminContent").style.display = "block";
+    document.getElementById("adminAccount").textContent =
+     "Logged in: " + user.email;
+
+    loadAdminData();
+    loadInbox();
+   } catch (error) {
+    adminToken = null;
+    alert("Account verify nahi hua: " + error.message);
+   }
+  }
+ });
+
+ client.requestAccessToken({prompt:"consent"});
+}
+
+async function apiGet(url, options = {}) {
+ const response = await fetch(url, {
+  ...options,
+  headers: {
+   ...(options.headers || {}),
+   Authorization: "Bearer " + adminToken
+  }
+ });
+
+ const data = await response.json();
+ if (!response.ok) {
+  throw new Error(data.error?.message || "Google API request failed");
+ }
+ return data;
+}
+
+async function loadAdminData() {
+ if (!adminToken) return;
+
+ const output = document.getElementById("adminAnalytics");
+ output.textContent = "Analytics loading...";
+
+ try {
+  const report = await apiGet(
+   `https://analyticsdata.googleapis.com/v1beta/properties/${GA_PROPERTY}:runReport`,
+   {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+     dateRanges:[{startDate:"28daysAgo",endDate:"today"}],
+     metrics:[
+      {name:"totalUsers"},
+      {name:"screenPageViews"}
+     ]
+    })
+   }
+  );
+
+  const values = report.rows?.[0]?.metricValues || [];
+  document.getElementById("adminUsers").textContent = values[0]?.value || "0";
+  document.getElementById("adminViews").textContent = values[1]?.value || "0";
+
+  const live = await apiGet(
+   `https://analyticsdata.googleapis.com/v1beta/properties/${GA_PROPERTY}:runRealtimeReport`,
+   {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+     metrics:[{name:"activeUsers"}]
+    })
+   }
+  );
+
+  const active = live.rows?.[0]?.metricValues?.[0]?.value || "0";
+  document.getElementById("adminActive").textContent = active;
+
+  output.textContent = "Last 28 days ke website statistics successfully loaded.";
+ } catch (error) {
+  output.textContent = "Analytics error: " + error.message;
+ }
+}
+
+function decodeMail(data) {
+ const binary = atob(data.replace(/-/g,"+").replace(/_/g,"/"));
+ const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+ return new TextDecoder().decode(bytes);
+}
+
+function findMailBody(part) {
+ if (!part) return "";
+
+ if (part.mimeType === "text/plain" && part.body?.data) {
+  return decodeMail(part.body.data);
+ }
+
+ for (const child of (part.parts || [])) {
+  const found = findMailBody(child);
+  if (found) return found;
+ }
+
+ if (part.body?.data) return decodeMail(part.body.data);
+ return "";
+}
+
+function safeText(value) {
+ return String(value || "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+async function loadInbox() {
+ if (!adminToken) return;
+
+ const inbox = document.getElementById("adminInbox");
+ inbox.textContent = "Inbox loading...";
+
+ try {
+  const result = await apiGet(
+   "https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults=10&q=in:inbox"
+  );
+
+  inbox.innerHTML = "";
+
+  if (!result.messages?.length) {
+   inbox.textContent = "Inbox empty hai.";
+   return;
+  }
+
+  for (const item of result.messages) {
+   const mail = await apiGet(
+    `https://gmail.googleapis.com/gmail/v1/users/me/messages/${item.id}?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Date`
+   );
+
+   const headers = mail.payload?.headers || [];
+   const getHeader = name =>
+    headers.find(h => h.name.toLowerCase() === name.toLowerCase())?.value || "";
+
+   const card = document.createElement("div");
+   card.className = "adminCard";
+   card.innerHTML = `
+    <strong>${safeText(getHeader("Subject") || "(No subject)")}</strong>
+    <p>${safeText(getHeader("From"))}</p>
+    <p class="adminMuted">${safeText(getHeader("Date"))}</p>
+    <button type="button">Open Email</button>
+   `;
+
+   card.querySelector("button").onclick = () =>
+    openMail(item.id);
+
+   inbox.appendChild(card);
+  }
+ } catch (error) {
+  inbox.textContent = "Gmail error: " + error.message;
+ }
+}
+
+async function openMail(id) {
+ const inbox = document.getElementById("adminInbox");
+ inbox.textContent = "Email opening...";
+
+ try {
+  const mail = await apiGet(
+   `https://gmail.googleapis.com/gmail/v1/users/me/messages/${id}?format=full`
+  );
+
+  const headers = mail.payload?.headers || [];
+  const getHeader = name =>
+   headers.find(h => h.name.toLowerCase() === name.toLowerCase())?.value || "";
+
+  currentMail = {
+   id:mail.id,
+   threadId:mail.threadId,
+   from:getHeader("From"),
+   subject:getHeader("Subject"),
+   messageId:getHeader("Message-ID"),
+   references:getHeader("References")
+  };
+
+  const body = findMailBody(mail.payload);
+
+  inbox.innerHTML = `
+   <div class="adminCard">
+    <strong>${safeText(currentMail.subject)}</strong>
+    <p>From: ${safeText(currentMail.from)}</p>
+    <hr>
+    <pre style="white-space:pre-wrap;overflow-wrap:anywhere;color:#d8f5ff">${safeText(body || "Message body unavailable")}</pre>
+    <button onclick="replyEmail()">Reply</button>
+    <button onclick="loadInbox()">Back to Inbox</button>
+   </div>
+  `;
+ } catch (error) {
+  inbox.textContent = "Email open error: " + error.message;
+ }
+}
+
+function base64Mail(text) {
+ return btoa(unescape(encodeURIComponent(text)))
+  .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+
+async function sendRawMail(mime, threadId) {
+ const payload = {raw:base64Mail(mime)};
+ if (threadId) payload.threadId = threadId;
+
+ return apiGet(
+  "https://gmail.googleapis.com/gmail/v1/users/me/messages/send",
+  {
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(payload)
+  }
+ );
+}
+
+async function sendEmail() {
+ if (!adminToken) return;
+
+ const to = document.getElementById("mailTo").value.trim();
+ const subject = document.getElementById("mailSubject").value.trim();
+ const body = document.getElementById("mailBody").value;
+
+ if (!to || !body) {
+  alert("Recipient aur message bharna zaroori hai.");
+  return;
+ }
+
+ try {
+  const mime =
+   `To: ${to}\r\nSubject: ${subject}\r\nContent-Type: text/plain; charset="UTF-8"\r\n\r\n${body}`;
+
+  await sendRawMail(mime);
+  document.getElementById("mailStatus").textContent = "Email sent successfully!";
+  document.getElementById("mailTo").value = "";
+  document.getElementById("mailSubject").value = "";
+  document.getElementById("mailBody").value = "";
+ } catch (error) {
+  document.getElementById("mailStatus").textContent = "Send error: " + error.message;
+ }
+}
+
+async function replyEmail() {
+ if (!currentMail) return;
+
+ const body = prompt("Apna reply likho:");
+ if (!body) return;
+
+ try {
+  const subject = currentMail.subject.startsWith("Re:")
+   ? currentMail.subject
+   : "Re: " + currentMail.subject;
+
+  const mime =
+   `To: ${currentMail.from}\r\nSubject: ${subject}\r\n` +
+   `In-Reply-To: ${currentMail.messageId}\r\n` +
+   `References: ${currentMail.references} ${currentMail.messageId}\r\n` +
+   `Content-Type: text/plain; charset="UTF-8"\r\n\r\n${body}`;
+
+  await sendRawMail(mime,currentMail.threadId);
+  alert("Reply sent!");
+  loadInbox();
+ } catch (error) {
+  alert("Reply error: " + error.message);
+ }
+}
+
+function adminLogout() {
+ adminToken = null;
+ currentMail = null;
+ document.getElementById("adminContent").style.display = "none";
+ document.getElementById("adminLogin").style.display = "block";
+}
+</script>
+</body>
+</html>
+
 </body>
 </html>
