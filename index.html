@@ -381,5 +381,57 @@ closeResume();
 });
 </script>
 
+<!-- ADMIN DASHBOARD -->
+<style>
+#adminPanel{display:none;position:fixed;inset:0;z-index:99999;background:#02060c;color:#eafaff;overflow:auto;padding:18px;font-family:Arial}
+#adminPanel .adminBox{max-width:950px;margin:20px auto;background:#07111d;border:1px solid #00cfff;border-radius:15px;padding:20px;box-shadow:0 0 22px #00aaff55}
+#adminPanel h2{color:#00d9ff}
+#adminPanel button{background:#00bde8;color:#001018;border:0;border-radius:7px;padding:10px 14px;margin:5px;cursor:pointer;font-weight:bold}
+#adminPanel input,#adminPanel textarea{width:100%;padding:11px;margin:7px 0;background:#020811;color:white;border:1px solid #087da0;border-radius:7px;box-sizing:border-box}
+#adminPanel .adminCard{border:1px solid #14516a;padding:12px;margin:10px 0;border-radius:9px;overflow-wrap:anywhere}
+#adminPanel .adminMuted{color:#9bbac8;font-size:13px}
+#adminPanel .adminGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+#adminPanel .adminStat{background:#041b2a;border:1px solid #087da0;padding:15px;border-radius:10px}
+#adminPanel .adminStat strong{display:block;font-size:25px;color:#00d9ff}
+</style>
+
+<div id="adminPanel">
+ <div class="adminBox">
+  <button onclick="document.getElementById('adminPanel').style.display='none'">✕ Close</button>
+  <h2>⚡ Admin Dashboard</h2>
+  <p class="adminMuted">Private dashboard · Google account access</p>
+
+  <div id="adminLogin">
+   <p>Apne authorized Google account se login karo.</p>
+   <button onclick="adminLogin()">Sign in with Google</button>
+  </div>
+
+  <div id="adminContent" style="display:none">
+   <p id="adminAccount" class="adminMuted"></p>
+   <button onclick="loadAdminData()">↻ Refresh Data</button>
+   <button onclick="adminLogout()">Logout</button>
+
+   <h3>Website Analytics</h3>
+   <div class="adminGrid">
+    <div class="adminStat">Total Users<strong id="adminUsers">—</strong></div>
+    <div class="adminStat">Page Views<strong id="adminViews">—</strong></div>
+    <div class="adminStat">Active Now<strong id="adminActive">—</strong></div>
+   </div>
+   <div id="adminAnalytics" class="adminCard">Login karke analytics load karo.</div>
+
+   <h3>📩 Gmail Inbox</h3>
+   <button onclick="loadInbox()">Load Inbox</button>
+   <div id="adminInbox">Inbox abhi load nahi hua.</div>
+
+   <h3>✉️ Compose Email</h3>
+   <input id="mailTo" placeholder="Recipient email">
+   <input id="mailSubject" placeholder="Subject">
+   <textarea id="mailBody" rows="5" placeholder="Write your message"></textarea>
+   <button onclick="sendEmail()">Send Email</button>
+   <p id="mailStatus" class="adminMuted"></p>
+  </div>
+ </div>
+</div>
+  
 </body>
 </html>
