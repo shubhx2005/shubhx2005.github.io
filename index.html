@@ -548,7 +548,25 @@ async function loadAdminData() {
   const values = report.rows?.[0]?.metricValues || [];
   document.getElementById("adminUsers").textContent = values[0]?.value || "0";
   document.getElementById("adminViews").textContent = values[1]?.value || "0";
+const dailyReport = await apiGet(
+  `https://analyticsdata.googleapis.com/v1beta/properties/${GA_PROPERTY}:runReport`,
+  {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      dateRanges:[{startDate:"28daysAgo",endDate:"today"}],
+      dimensions:[{name:"date"}],
+      metrics:[
+        {name:"totalUsers"},
+        {name:"screenPageViews"}
+      ],
+      orderBys:[{dimension:{dimensionName:"date"}}],
+      limit:28
+    })
+  }
+);
 
+drawVisitorGraph(dailyReport.rows || []);
   const live = await apiGet(
    `https://analyticsdata.googleapis.com/v1beta/properties/${GA_PROPERTY}:runRealtimeReport`,
    {
