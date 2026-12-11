@@ -836,6 +836,59 @@ function adminLogout() {
   font-size: 12px;
 }
 </style>
+<canvas id="visitorGraph" style="width:100%;height:230px"></canvas>
+<p id="graphStatus">Loading graph...</p>
+<script>
+async function drawVisitorGraph(rows) {
+ const canvas = document.getElementById("visitorGraph");
+ if (!canvas) return;
+
+ const ctx = canvas.getContext("2d");
+ const width = canvas.width = canvas.clientWidth * 2;
+ const height = canvas.height = 460;
+ ctx.scale(2,2);
+
+ const w = width/2, h = height/2;
+ const users = rows.map(r => Number(r.metricValues[0].value));
+ const views = rows.map(r => Number(r.metricValues[1].value));
+ const max = Math.max(1,...users,...views);
+
+ ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle="#16445a";
+ ctx.fillStyle="#a9c9d8";
+ ctx.font="11px Arial";
+
+ for(let i=0;i<=4;i++){
+  const y=20+i*42;
+  ctx.beginPath();
+  ctx.moveTo(35,y);
+  ctx.lineTo(w-10,y);
+  ctx.stroke();
+  ctx.fillText(Math.round(max*(4-i)/4),5,y+4);
+ }
+
+ function plot(data,color){
+  ctx.beginPath();
+  data.forEach((v,i)=>{
+   const x=35+i*(w-50)/Math.max(1,data.length-1);
+   const y=188-v/max*168;
+   if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  });
+  ctx.strokeStyle=color;
+  ctx.lineWidth=3;
+  ctx.shadowColor=color;
+  ctx.shadowBlur=8;
+  ctx.stroke();
+  ctx.shadowBlur=0;
+ }
+
+ plot(users,"#00d9ff");
+ plot(views,"#7dffb2");
+
+ document.getElementById("graphStatus").textContent =
+ "Real Analytics Data · "+rows.length+" days";
+}
+</script>
 
 </body>
 </html>
