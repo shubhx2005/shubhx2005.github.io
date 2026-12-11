@@ -758,5 +758,84 @@ function adminLogout() {
 </body>
 </html>
 
+<!-- NEON LIVE VISITOR GRAPH -->
+<section id="visitor-graph">
+  <h2>⚡ LIVE WEBSITE ANALYTICS</h2>
+  <p class="graph-subtitle">REAL VISITOR ACTIVITY · LAST 7 DAYS</p>
+
+  <div class="graph-stats">
+    <div class="graph-card">
+      <span>Total Visitors</span>
+      <strong id="realUsers">Loading...</strong>
+    </div>
+    <div class="graph-card">
+      <span>Page Views</span>
+      <strong id="realViews">Loading...</strong>
+    </div>
+  </div>
+
+  <div class="graph-card chart-card">
+    <h3>VISITOR GROWTH</h3>
+    <canvas id="visitorChart"></canvas>
+    <p id="graphStatus">Connecting to Google Analytics...</p>
+  </div>
+</section>
+
+<style>
+#visitor-graph {
+  padding: 55px 18px;
+  background: #020407;
+  color: #e9fbff;
+  text-align: center;
+}
+#visitor-graph h2 {
+  color: #00dfff;
+  text-shadow: 0 0 14px #00cfff;
+  letter-spacing: 2px;
+}
+.graph-subtitle {
+  color: #6eafc2;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+.graph-stats {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  max-width: 650px;
+  margin: 25px auto;
+}
+.graph-card {
+  background: #06111c;
+  border: 1px solid #087da0;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 0 15px #00cfff22;
+}
+.graph-card span {
+  display: block;
+  color: #8ab9c9;
+}
+.graph-card strong {
+  display: block;
+  color: #00e5ff;
+  font-size: 27px;
+  margin-top: 10px;
+  text-shadow: 0 0 12px #00cfff;
+}
+.chart-card {
+  max-width: 850px;
+  margin: auto;
+}
+#visitorChart {
+  width: 100%;
+  height: 260px;
+}
+#graphStatus {
+  color: #83b5c6;
+  font-size: 12px;
+}
+</style>
+
 </body>
 </html>
