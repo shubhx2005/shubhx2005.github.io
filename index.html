@@ -583,7 +583,7 @@ drawVisitorGraph(dailyReport.rows || []);
 
   document.getElementById("adminGraphStatus").textContent = "Last 28 days ke website statistics successfully loaded.";
  } catch (error) {
-  output.textContent = "Analytics error: " + error.message;
+  document.getElementById("adminGraphStatus").textContent = "Analytics error: " + error.message;
  }
 }
 
