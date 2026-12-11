@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shubham Jhariya | Cyber Portfolio</title>
-
+<title>Shubham Jhariya | Portfolio</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
- background:#030609;color:#eafaff;
- font-family:Arial,sans-serif;overflow-x:hidden;
+ background:#020407;color:#eafaff;
+ font-family:Arial,sans-serif;
+ overflow-x:hidden;
 }
 body:before{
  content:"";position:fixed;inset:0;z-index:-1;
@@ -20,9 +20,10 @@ body:before{
 }
 header{
  position:sticky;top:0;z-index:10;
- background:#030609dd;backdrop-filter:blur(12px);
+ background:#030609ed;
  border-bottom:1px solid #00bfff55;
  padding:18px;text-align:center;
+ backdrop-filter:blur(12px);
 }
 .logo{color:#00cfff;font-weight:bold;letter-spacing:4px}
 nav{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-top:12px}
@@ -56,52 +57,16 @@ ul{padding-left:20px}
  display:inline-block;margin:12px 5px;padding:12px 20px;
  border:1px solid #00d9ff;border-radius:30px;
  color:#00d9ff;text-decoration:none;background:#00121d;
- cursor:pointer;
 }
 .btn:hover{background:#00bfff;color:#001018;box-shadow:0 0 20px #00bfff}
 footer{text-align:center;padding:30px;color:#6e9baa;border-top:1px solid #123}
 a{color:#00d9ff}
-#jarvis-launch{
- position:fixed;right:18px;bottom:20px;z-index:100;
- width:68px;height:68px;border-radius:50%;
- background:#001a2a;color:#00d9ff;
- border:2px solid #00d9ff;font-size:12px;font-weight:bold;
- box-shadow:0 0 18px #00cfff,0 0 40px #0077ff66;
- cursor:pointer;animation:glow 2s infinite alternate;
-}
-#jarvis-panel{
- display:none;position:fixed;right:15px;bottom:100px;
- width:min(350px,calc(100% - 30px));z-index:101;
- background:#06111df5;border:1px solid #00cfff;
- border-radius:18px;padding:18px;
- box-shadow:0 0 30px #0077ff88;
-}
-#jarvis-panel h2{color:#00d9ff;margin-bottom:8px}
-#jarvis-status{font-size:12px;color:#8bdcf4;margin-bottom:12px}
-#jarvis-answer{
- min-height:65px;background:#020a12;border-radius:10px;
- padding:12px;color:#d9f7ff;line-height:1.5;margin:12px 0;
-}
-#jarvis-panel input{
- width:100%;padding:12px;border-radius:8px;
- border:1px solid #007eaa;background:#020a12;
- color:white;margin:8px 0;
-}
-.jarvis-actions{display:flex;gap:8px;flex-wrap:wrap}
-.jarvis-actions button{
- flex:1;padding:10px;border:1px solid #00bfff;
- background:#002034;color:#a9efff;border-radius:8px;cursor:pointer;
-}
-.listening{animation:listen .7s infinite alternate}
-@keyframes listen{to{box-shadow:0 0 35px #00eaff,0 0 70px #0077ff}}
-.small{font-size:11px;color:#7099aa;margin-top:10px}
 @media(max-width:500px){
  nav{gap:12px}
  section{padding:55px 17px}
 }
 </style>
 </head>
-
 <body>
 <header>
  <div class="logo">SHUBHAM.J // PORTFOLIO</div>
@@ -185,114 +150,5 @@ a{color:#00d9ff}
 </section>
 
 <footer>© 2026 SHUBHAM JHARIYA // BUILT FOR THE FUTURE</footer>
-
-<button id="jarvis-launch" onclick="toggleJarvis()">JARVIS X</button>
-
-<div id="jarvis-panel">
- <h2>◉ JARVIS X</h2>
- <div id="jarvis-status">SYSTEM ONLINE // READY</div>
- <div id="jarvis-answer">Hello! I am JARVIS X. Tap the microphone and talk to me.</div>
- <input id="jarvis-input" placeholder="Type a command..." />
- <div class="jarvis-actions">
-  <button onclick="startListening()">🎙 Speak</button>
-  <button onclick="sendText()">Send</button>
-  <button onclick="closeJarvis()">Close</button>
- </div>
- <p class="small">Try: "Open education", "Tell me about Shubham", "What is his qualification?"</p>
-</div>
-
-<script>
-const panel=document.getElementById("jarvis-panel");
-const answer=document.getElementById("jarvis-answer");
-const statusText=document.getElementById("jarvis-status");
-const launch=document.getElementById("jarvis-launch");
-let recognition=null;
-
-function toggleJarvis(){
- panel.style.display=panel.style.display==="block"?"none":"block";
- if(panel.style.display==="block"){
-  speak("Hello! I am Jarvis X. How can I help you?");
- }
-}
-function closeJarvis(){panel.style.display="none"}
-
-function speak(text){
- answer.textContent=text;
- if("speechSynthesis" in window){
-  window.speechSynthesis.cancel();
-  const msg=new SpeechSynthesisUtterance(text);
-  msg.rate=1;
-  msg.pitch=0.9;
-  msg.lang="en-IN";
-  window.speechSynthesis.speak(msg);
- }
-}
-function startListening(){
- const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SpeechRecognition){
-  speak("Voice recognition is not supported in this browser. Please try Google Chrome.");
-  return;
- }
- recognition=new SpeechRecognition();
- recognition.lang="en-IN";
- recognition.interimResults=false;
- recognition.maxAlternatives=1;
- recognition.onstart=()=>{
-  statusText.textContent="LISTENING... SPEAK NOW";
-  launch.classList.add("listening");
- };
- recognition.onend=()=>{
-  statusText.textContent="SYSTEM ONLINE // READY";
-  launch.classList.remove("listening");
- };
- recognition.onerror=()=>{
-  speak("I could not hear you. Please check microphone permission and try again.");
- };
- recognition.onresult=(event)=>{
-  const command=event.results[0][0].transcript;
-  document.getElementById("jarvis-input").value=command;
-  processCommand(command);
- };
- recognition.start();
-}
-function sendText(){
- const value=document.getElementById("jarvis-input").value.trim();
- if(value)processCommand(value);
-}
-function processCommand(command){
- const q=command.toLowerCase();
- if(q.includes("about")){
-  goTo("about","Opening the About section.");
- }else if(q.includes("education")||q.includes("qualification")||q.includes("study")){
-  goTo("education","Shubham has completed BBA from Shri Ram College and is pursuing MBA in Finance and Marketing at Global College, Jabalpur.");
- }else if(q.includes("resume")||q.includes("cv")){
-  goTo("resume","Opening the Resume section. The resume will be available soon.");
- }else if(q.includes("contact")||q.includes("email")){
-  goTo("contact","You can contact Shubham at sj4330957@gmail.com.");
- }else if(q.includes("achievement")||q.includes("volleyball")){
-  goTo("achievements","Shubham has participated in district-level volleyball and received a certificate.");
- }else if(q.includes("interest")||q.includes("career")){
-  goTo("interests","Shubham is interested in finance, banking, marketing and business analytics.");
- }else if(q.includes("who is shubham")||q.includes("about shubham")||q.includes("tell me about")){
-  speak("Shubham Jhariya is a BBA graduate and an MBA student specialising in Finance and Marketing. He is interested in business analytics and banking.");
- }else if(q.includes("hello")||q.includes("hi jarvis")||q.includes("hey")){
-  speak("Hello! JARVIS X is ready. What would you like to know?");
- }else if(q.includes("your name")||q.includes("who are you")){
-  speak("I am JARVIS X, Shubham's personal portfolio voice assistant.");
- }else if(q.includes("github")){
-  speak("Opening Shubham's GitHub profile.");
-  window.open("https://github.com/shubhx2005","_blank");
- }else{
-  speak("Sorry, I do not have that information yet. You can ask about Shubham's education, interests, achievements or contact details.");
- }
-}
-function goTo(id,message){
- document.getElementById(id).scrollIntoView({behavior:"smooth"});
- speak(message);
-}
-document.getElementById("jarvis-input").addEventListener("keydown",e=>{
- if(e.key==="Enter")sendText();
-});
-</script>
 </body>
 </html>
