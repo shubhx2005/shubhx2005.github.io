@@ -1,149 +1,165 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#030303">
-<title>Shubham Jhariya | Professional Portfolio</title>
+<title>Shubham Jhariya | Portfolio</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:#030507;color:#f4f8ff;font-family:Arial,sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 10%,#06305255,transparent 55%);pointer-events:none;z-index:-1}
-nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:20px 8%;background:#030507eF;border-bottom:1px solid #123047;backdrop-filter:blur(15px)}
-.logo{font-size:21px;font-weight:900;letter-spacing:2px}
-.logo span{color:#00c8ff;text-shadow:0 0 15px #00bfff}
-nav a{color:#b8c8d8;text-decoration:none;margin-left:18px;font-size:12px}
-nav a:hover{color:#00c8ff}
-.hero{min-height:85vh;display:flex;align-items:center;justify-content:center;gap:75px;padding:75px 9%;flex-wrap:wrap}
-.intro{max-width:550px}
-.tag{color:#00c8ff;letter-spacing:4px;font-size:11px;margin-bottom:20px}
-h1{font-size:clamp(42px,7vw,76px);line-height:1.05;margin-bottom:20px}
-h1 span{color:#00bfff;text-shadow:0 0 25px #007bff88}
-.intro p{color:#a5b5c5;line-height:1.9;font-size:15px}
-.btn{display:inline-block;margin:25px 10px 0 0;padding:13px 23px;border:1px solid #00bfff;border-radius:7px;color:#00c8ff;text-decoration:none;transition:.3s;font-size:13px}
-.btn:hover{background:#00bfff;color:#000;box-shadow:0 0 25px #00bfff}
-.portrait-wrap{width:260px;height:330px;position:relative;flex-shrink:0;perspective:900px}
-.portrait-wrap:before{content:"";position:absolute;inset:-14px;border:2px solid #00bfff;border-radius:25px;box-shadow:0 0 25px #008cff;animation:glow 3s infinite alternate}
-.portrait-wrap:after{content:"";position:absolute;inset:-27px;border:1px solid #087dff88;border-radius:35px;animation:spin 12s linear infinite}
-.portrait{width:100%;height:100%;object-fit:cover;object-position:center 40%;border-radius:18px;border:1px solid #65dfff;position:relative;z-index:1;animation:float 5s ease-in-out infinite;box-shadow:0 0 35px #007bff55}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@keyframes spin{to{transform:rotate(355deg)}}
-@keyframes glow{to{box-shadow:0 0 45px #00bfff,inset 0 0 30px #008cff66}}
-.status{display:inline-block;margin-top:20px;padding:9px 14px;border:1px solid #164a43;border-radius:20px;color:#66e6b1;font-size:12px;background:#08251d66}
-.status:before{content:"● ";color:#45e6a2}
-section{padding:75px 9%;scroll-margin-top:75px}
-.heading{text-align:center;font-size:30px;margin-bottom:38px}
-.heading span{color:#00bfff}
-.about{max-width:760px;margin:auto;text-align:center;color:#aab9c9;line-height:2}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:linear-gradient(145deg,#0b111a,#05080d);border:1px solid #12334b;padding:25px;border-radius:14px;transition:.3s}
-.card:hover{transform:translateY(-6px);border-color:#00bfff;box-shadow:0 0 25px #007bff22}
-.card h3{color:#00c8ff;margin-bottom:13px;font-size:17px}
-.card p{color:#a5b5c5;line-height:1.8;font-size:14px}
-.eyebrow{font-size:11px;color:#00bfff;letter-spacing:2px;margin-bottom:12px}
-.timeline{max-width:750px;margin:auto;border-left:2px solid #087dff;padding-left:25px}
-.event{position:relative;margin:0 0 30px;padding:22px;background:#09111bcc;border:1px solid #16354c;border-radius:12px}
-.event:before{content:"";position:absolute;left:-33px;top:27px;width:13px;height:13px;border-radius:50%;background:#00bfff;box-shadow:0 0 14px #00bfff}
-.event h3{color:#00c8ff;margin-bottom:8px}
-.event p{color:#aab9c9;line-height:1.7;font-size:14px}
-.resume{text-align:center;max-width:650px;margin:auto;background:linear-gradient(145deg,#0b1521,#05080d);border:1px solid #087dff66;border-radius:18px;padding:35px}
-.resume h3{font-size:22px;margin-bottom:12px;color:#00c8ff}
-.resume p{color:#aab9c9;line-height:1.8}
-.socials{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:25px}
-.socials a{color:#00c8ff;text-decoration:none;border:1px solid #16405a;padding:12px 19px;border-radius:8px;font-size:13px}
-.socials a:hover{background:#00bfff;color:#000}
-.clock{text-align:center;color:#00c8ff;font-size:14px;letter-spacing:2px;margin-top:15px}
-footer{text-align:center;padding:25px;border-top:1px solid #122536;color:#66798b;font-size:12px}
-@media(max-width:650px){
-nav{padding:17px 5%}
-nav a{margin-left:9px;font-size:10px}
-.logo{font-size:17px}
-.hero{gap:55px;padding:65px 7%;text-align:center}
-.portrait-wrap{width:220px;height:280px}
-section{padding:60px 7%}
+body{
+ background:#020407;color:#eafaff;
+ font-family:Arial,sans-serif;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;
+ background:
+ radial-gradient(circle at 20% 20%,#003b5b55,transparent 35%),
+ radial-gradient(circle at 80% 70%,#004d7550,transparent 35%);
+}
+header{
+ position:sticky;top:0;z-index:10;
+ background:#030609ed;
+ border-bottom:1px solid #00bfff55;
+ padding:18px;text-align:center;
+ backdrop-filter:blur(12px);
+}
+.logo{color:#00cfff;font-weight:bold;letter-spacing:4px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-top:12px}
+nav a{color:#bcefff;text-decoration:none;font-size:13px}
+nav a:hover{color:#00d9ff}
+section{padding:75px 20px;max-width:950px;margin:auto}
+.hero{text-align:center;padding-top:65px}
+.photo-wrap{
+ width:190px;height:190px;margin:0 auto 25px;
+ border-radius:50%;padding:5px;
+ border:2px solid #00cfff;
+ box-shadow:0 0 18px #00cfff,0 0 55px #0077ff66;
+ animation:float 4s ease-in-out infinite,glow 3s infinite alternate;
+}
+.photo-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes glow{to{box-shadow:0 0 35px #00d9ff,0 0 75px #0077ff}}
+h1{font-size:clamp(30px,7vw,52px);color:white;text-shadow:0 0 18px #00cfff}
+h1 span{color:#00d9ff}
+.subtitle{color:#9bdff5;margin-top:12px;line-height:1.7}
+.section-title{font-size:27px;color:#00d9ff;margin-bottom:22px}
+.card{
+ background:#07121bcc;border:1px solid #008fc766;
+ border-radius:15px;padding:23px;margin:15px 0;
+ box-shadow:0 0 18px #003c5a44;
+}
+.card h3{color:#00d9ff;margin-bottom:10px}
+.card p,.card li{color:#c2dce8;line-height:1.8}
+ul{padding-left:20px}
+.btn{
+ display:inline-block;margin:12px 5px;padding:12px 20px;
+ border:1px solid #00d9ff;border-radius:30px;
+ color:#00d9ff;text-decoration:none;background:#00121d;
+ cursor:pointer;
+}
+.btn:hover{background:#00bfff;color:#001018;box-shadow:0 0 20px #00bfff}
+footer{text-align:center;padding:30px;color:#6e9baa;border-top:1px solid #123}
+a{color:#00d9ff}
+@media(max-width:500px){
+ nav{gap:12px}
+ section{padding:55px 17px}
 }
 </style>
 </head>
+
 <body>
-<nav>
-<div class="logo">SHUBHAM<span>.</span></div>
-<div>
-<a href="#home">HOME</a>
-<a href="#about">ABOUT</a>
-<a href="#education">EDUCATION</a>
-<a href="#resume">RESUME</a>
-<a href="#contact">CONTACT</a>
-</div>
-</nav><main>
-<div class="hero" id="home">
-<div class="intro">
-<div class="tag">WELCOME TO MY PROFESSIONAL WORLD</div>
-<h1>SHUBHAM<br><span>JHARIYA</span></h1>
-<p>MBA Student | Finance & Marketing | BBA Graduate</p>
-<p>Passionate about business, finance, marketing and continuous learning. Currently exploring job and internship opportunities to grow professionally and contribute to an organization.</p>
-<div class="status">Open to Job & Internship Opportunities</div>
-<br>
-<a class="btn" href="#about">EXPLORE PROFILE ↗</a>
-<a class="btn" href="mailto:sj4330957@gmail.com">CONTACT ME ↗</a>
-<div class="clock" id="clock">LOADING TIME...</div>
-</div>
-<div class="portrait-wrap">
-<img class="portrait" src="shubham.webp" alt="Shubham Jhariya">
-</div>
-</div><section id="about">
-<h2 class="heading">ABOUT <span>ME</span></h2>
-<p class="about">Hello! I'm Shubham Jhariya, a BBA graduate from Shri Ram College and currently pursuing an MBA in Finance and Marketing at Global College, Jabalpur, Madhya Pradesh. I am interested in business, finance, marketing and analytics. Along with academics, I have participated in district-level volleyball and earned a certificate. I am actively looking for job and internship opportunities where I can learn, contribute and build my career.</p>
-</section><section id="education">
-<h2 class="heading">MY <span>EDUCATION</span></h2>
-<div class="timeline">
-<div class="event">
-<div class="eyebrow">COMPLETED</div>
-<h3>Bachelor of Business Administration (BBA)</h3>
-<p>Shri Ram College<br>Graduation completed.</p>
-</div>
-<div class="event">
-<div class="eyebrow">CURRENTLY PURSUING</div>
-<h3>Master of Business Administration (MBA)</h3>
-<p>Global College, Jabalpur, Madhya Pradesh<br>Specialization: Finance & Marketing.</p>
-</div>
-</div>
-</section><section id="interests">
-<h2 class="heading">MY <span>INTERESTS</span></h2>
-<div class="cards">
-<div class="card"><h3>Finance</h3><p>Interested in financial management, banking and understanding financial systems.</p></div>
-<div class="card"><h3>Marketing</h3><p>Interested in marketing strategies, business growth and customer understanding.</p></div>
-<div class="card"><h3>Business Analytics</h3><p>Interested in data, business insights and analytical problem-solving.</p></div>
-</div>
-</section><section id="achievements">
-<h2 class="heading">ACHIEVEMENTS & <span>ACTIVITIES</span></h2>
-<div class="cards">
-<div class="card">
-<h3>District-Level Volleyball</h3>
-<p>Participated in district-level volleyball and earned a certificate. Sports have helped me develop teamwork, discipline and dedication.</p>
-</div>
-</div>
-</section><section id="resume">
-<h2 class="heading">MY <span>RESUME</span></h2>
-<div class="resume">
-<h3>Professional Resume</h3>
-<p>My resume will be available here soon. I'm preparing my professional CV and will add the downloadable PDF here.</p>
-<div class="eyebrow" style="margin-top:20px">RESUME PDF — COMING SOON</div>
-</div>
-</section><section id="contact">
-<h2 class="heading">LET'S <span>CONNECT</span></h2>
-<p class="about">I'm open to suitable job opportunities, internships and professional connections. Feel free to reach out.</p>
-<div class="socials">
-<a href="mailto:sj4330957@gmail.com">EMAIL ME ↗</a>
-<a href="https://github.com/shubhx2005" target="_blank" rel="noopener">MY GITHUB ↗</a>
-</div>
+<header>
+ <div class="logo">SHUBHAM.J // PORTFOLIO</div>
+ <nav>
+  <a href="#about">ABOUT</a>
+  <a href="#education">EDUCATION</a>
+  <a href="#interests">INTERESTS</a>
+  <a href="#achievements">ACHIEVEMENTS</a>
+  <a href="#resume">RESUME</a>
+  <a href="#contact">CONTACT</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="photo-wrap">
+  <img src="shubham.webp" alt="Shubham Jhariya">
+ </div>
+ <h1>SHUBHAM <span>JHARIYA</span></h1>
+ <p class="subtitle">MBA Student | Finance & Marketing | Business Analytics Enthusiast</p>
+ <a class="btn" href="#about">Explore Profile</a>
+ <a class="btn" href="#contact">Connect With Me</a>
 </section>
-</main>
-<footer>© 2026 SHUBHAM JHARIYA · PERSONAL PORTFOLIO</footer><script>
-function updateClock(){
-const now=new Date();
-document.getElementById("clock").textContent=now.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})+"  |  "+now.toLocaleTimeString("en-IN");
-}
-updateClock();
-setInterval(updateClock,1000);
-</script></body>
+
+<section id="about">
+ <h2 class="section-title">01 // ABOUT ME</h2>
+ <div class="card">
+  <p>I am Shubham Jhariya, a BBA graduate currently pursuing an MBA in Finance and Marketing. I am interested in finance, banking, marketing and business analytics. I am looking for opportunities to learn, grow and build my professional career.</p>
+ </div>
+</section>
+
+<section id="education">
+ <h2 class="section-title">02 // EDUCATION</h2>
+ <div class="card">
+  <h3>MBA – Finance & Marketing</h3>
+  <p>Global College, Jabalpur, Madhya Pradesh</p>
+  <p>Currently Pursuing</p>
+ </div>
+ <div class="card">
+  <h3>Bachelor of Business Administration</h3>
+  <p>Shri Ram College</p>
+  <p>Completed</p>
+ </div>
+</section>
+
+<section id="interests">
+ <h2 class="section-title">03 // INTERESTS</h2>
+ <div class="card">
+  <ul>
+   <li>Finance and Banking</li>
+   <li>Business Analytics</li>
+   <li>Marketing and Management</li>
+   <li>Professional Development</li>
+  </ul>
+ </div>
+</section>
+
+<section id="achievements">
+ <h2 class="section-title">04 // ACHIEVEMENTS</h2>
+ <div class="card">
+  <h3>District-Level Volleyball</h3>
+  <p>Participated in district-level volleyball and received a certificate.</p>
+ </div>
+</section>
+
+<section id="resume">
+ <h2 class="section-title">05 // MY RESUME</h2>
+ <div class="card">
+  <h3>Shubham Jhariya – Resume</h3>
+  <p>Explore my educational background and professional profile.</p>
+  <a class="btn"
+  href="Shubham%20Jhariya%20%E2%80%93%20Resume%20(2).pdf"
+  target="_blank">
+  VIEW MY RESUME ↗
+  </a>
+  <a class="btn"
+  href="Shubham%20Jhariya%20%E2%80%93%20Resume%20(2).pdf"
+  download>
+  DOWNLOAD RESUME ↓
+  </a>
+ </div>
+</section>
+
+<section id="contact">
+ <h2 class="section-title">06 // CONTACT</h2>
+ <div class="card">
+  <h3>Let's Connect</h3>
+  <p>Email: <a href="mailto:sj4330957@gmail.com">sj4330957@gmail.com</a></p>
+  <p>GitHub: <a href="https://github.com/shubhx2005" target="_blank">github.com/shubhx2005</a></p>
+ </div>
+</section>
+
+<footer>© 2026 SHUBHAM JHARIYA // BUILT FOR THE FUTURE</footer>
+</body>
 </html>
