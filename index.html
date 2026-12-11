@@ -417,7 +417,11 @@ closeResume();
     <div class="adminStat">Page Views<strong id="adminViews">—</strong></div>
     <div class="adminStat">Active Now<strong id="adminActive">—</strong></div>
    </div>
-   <div id="adminAnalytics" class="adminCard">Login karke analytics load karo.</div>
+   <div id="adminAnalytics" class="adminCard">
+  Login karke analytics load karo.
+  <canvas id="visitorGraph" style="width:100%;height:230px"></canvas>
+  <p id="adminGraphStatus">Loading graph...</p>
+   </div>
 
    <h3>📩 Gmail Inbox</h3>
    <button onclick="loadInbox()">Load Inbox</button>
