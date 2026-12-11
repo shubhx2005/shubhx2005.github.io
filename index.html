@@ -527,7 +527,7 @@ async function loadAdminData() {
  if (!adminToken) return;
 
  const output = document.getElementById("adminAnalytics");
- output.textContent = "Analytics loading...";
+ document.getElementById("adminGraphStatus").textContent = "Analytics loading...";
 
  try {
   const report = await apiGet(
